@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.OrderrecordDao">
+  <resultMap id="BaseResultMap" type="com.example.demo.entity.Orderrecord">
+    <id column="PrimaryNum" jdbcType="INTEGER" property="primarynum" />
+    <result column="LineNum" jdbcType="VARCHAR" property="linenum" />
+    <result column="OrderNum" jdbcType="VARCHAR" property="ordernum" />
+    <result column="StartTime" jdbcType="TIMESTAMP" property="starttime" />
+    <result column="EndTime" jdbcType="TIMESTAMP" property="endtime" />
+    <result column="ModifyNum" jdbcType="VARCHAR" property="modifynum" />
+    <result column="RecordTime" jdbcType="TIMESTAMP" property="recordtime" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    PrimaryNum, LineNum, OrderNum, StartTime, EndTime, ModifyNum, RecordTime
+  </sql>
+  <select id="selectByExample" parameterType="com.example.demo.entity.OrderrecordExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from OrderRecord
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+    <if test="limit != null">
+      <if test="offset != null">
+        limit ${offset}, ${limit}
+      </if>
+      <if test="offset == null">
+        limit ${limit}
+      </if>
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from OrderRecord
+    where PrimaryNum = #{primarynum,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from OrderRecord
+    where PrimaryNum = #{primarynum,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.example.demo.entity.OrderrecordExample">
+    delete from OrderRecord
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" keyColumn="PrimaryNum" keyProperty="primarynum" parameterType="com.example.demo.entity.Orderrecord" useGeneratedKeys="true">
+    insert into OrderRecord (LineNum, OrderNum, StartTime, 
+      EndTime, ModifyNum, RecordTime
+      )
+    values (#{linenum,jdbcType=VARCHAR}, #{ordernum,jdbcType=VARCHAR}, #{starttime,jdbcType=TIMESTAMP}, 
+      #{endtime,jdbcType=TIMESTAMP}, #{modifynum,jdbcType=VARCHAR}, #{recordtime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="PrimaryNum" keyProperty="primarynum" parameterType="com.example.demo.entity.Orderrecord" useGeneratedKeys="true">
+    insert into OrderRecord
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="linenum != null">
+        LineNum,
+      </if>
+      <if test="ordernum != null">
+        OrderNum,
+      </if>
+      <if test="starttime != null">
+        StartTime,
+      </if>
+      <if test="endtime != null">
+        EndTime,
+      </if>
+      <if test="modifynum != null">
+        ModifyNum,
+      </if>
+      <if test="recordtime != null">
+        RecordTime,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="linenum != null">
+        #{linenum,jdbcType=VARCHAR},
+      </if>
+      <if test="ordernum != null">
+        #{ordernum,jdbcType=VARCHAR},
+      </if>
+      <if test="starttime != null">
+        #{starttime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endtime != null">
+        #{endtime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modifynum != null">
+        #{modifynum,jdbcType=VARCHAR},
+      </if>
+      <if test="recordtime != null">
+        #{recordtime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.example.demo.entity.OrderrecordExample" resultType="java.lang.Long">
+    select count(*) from OrderRecord
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update OrderRecord
+    <set>
+      <if test="record.primarynum != null">
+        PrimaryNum = #{record.primarynum,jdbcType=INTEGER},
+      </if>
+      <if test="record.linenum != null">
+        LineNum = #{record.linenum,jdbcType=VARCHAR},
+      </if>
+      <if test="record.ordernum != null">
+        OrderNum = #{record.ordernum,jdbcType=VARCHAR},
+      </if>
+      <if test="record.starttime != null">
+        StartTime = #{record.starttime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.endtime != null">
+        EndTime = #{record.endtime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.modifynum != null">
+        ModifyNum = #{record.modifynum,jdbcType=VARCHAR},
+      </if>
+      <if test="record.recordtime != null">
+        RecordTime = #{record.recordtime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update OrderRecord
+    set PrimaryNum = #{record.primarynum,jdbcType=INTEGER},
+      LineNum = #{record.linenum,jdbcType=VARCHAR},
+      OrderNum = #{record.ordernum,jdbcType=VARCHAR},
+      StartTime = #{record.starttime,jdbcType=TIMESTAMP},
+      EndTime = #{record.endtime,jdbcType=TIMESTAMP},
+      ModifyNum = #{record.modifynum,jdbcType=VARCHAR},
+      RecordTime = #{record.recordtime,jdbcType=TIMESTAMP}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.entity.Orderrecord">
+    update OrderRecord
+    <set>
+      <if test="linenum != null">
+        LineNum = #{linenum,jdbcType=VARCHAR},
+      </if>
+      <if test="ordernum != null">
+        OrderNum = #{ordernum,jdbcType=VARCHAR},
+      </if>
+      <if test="starttime != null">
+        StartTime = #{starttime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endtime != null">
+        EndTime = #{endtime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modifynum != null">
+        ModifyNum = #{modifynum,jdbcType=VARCHAR},
+      </if>
+      <if test="recordtime != null">
+        RecordTime = #{recordtime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where PrimaryNum = #{primarynum,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.demo.entity.Orderrecord">
+    update OrderRecord
+    set LineNum = #{linenum,jdbcType=VARCHAR},
+      OrderNum = #{ordernum,jdbcType=VARCHAR},
+      StartTime = #{starttime,jdbcType=TIMESTAMP},
+      EndTime = #{endtime,jdbcType=TIMESTAMP},
+      ModifyNum = #{modifynum,jdbcType=VARCHAR},
+      RecordTime = #{recordtime,jdbcType=TIMESTAMP}
+    where PrimaryNum = #{primarynum,jdbcType=INTEGER}
+  </update>
+</mapper>
